@@ -63,6 +63,7 @@
                                             <td>{{ $persona->telefono ?? 'No indicado' }}</td>
                                             <td>
                                                 <div class="d-flex justify-content-end gap-2">
+                                                    <a href="{{ route('personas.capacitaciones.index', $persona) }}" class="btn btn-sm btn-outline-success">Capacitaciones</a>
                                                     <a href="{{ route('personas.editar', $persona) }}" class="btn btn-sm btn-outline-primary">Editar</a>
                                                     <form method="POST" action="{{ route('personas.eliminar', $persona) }}" onsubmit="return confirm('¿Eliminar esta persona?');">
                                                         @csrf
