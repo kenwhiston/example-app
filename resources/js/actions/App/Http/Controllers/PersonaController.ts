@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 const create92cf4b641ae77b3def4d4581fcf47044 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ create92cf4b641ae77b3def4d4581fcf47044.definition = {
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 create92cf4b641ae77b3def4d4581fcf47044.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ create92cf4b641ae77b3def4d4581fcf47044.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 create92cf4b641ae77b3def4d4581fcf47044.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ create92cf4b641ae77b3def4d4581fcf47044.get = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 create92cf4b641ae77b3def4d4581fcf47044.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ create92cf4b641ae77b3def4d4581fcf47044.head = (options?: RouteQueryOptions): Rou
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 const create92cf4b641ae77b3def4d4581fcf47044Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const create92cf4b641ae77b3def4d4581fcf47044Form = (options?: RouteQueryOptions)
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 create92cf4b641ae77b3def4d4581fcf47044Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ create92cf4b641ae77b3def4d4581fcf47044Form.get = (options?: RouteQueryOptions): 
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas'
 */
 create92cf4b641ae77b3def4d4581fcf47044Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -81,7 +81,7 @@ create92cf4b641ae77b3def4d4581fcf47044Form.head = (options?: RouteQueryOptions):
 create92cf4b641ae77b3def4d4581fcf47044.form = create92cf4b641ae77b3def4d4581fcf47044Form
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 const createe06a3d1c0ed0d9994fc9eea50bfeac9b = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -96,7 +96,7 @@ createe06a3d1c0ed0d9994fc9eea50bfeac9b.definition = {
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 createe06a3d1c0ed0d9994fc9eea50bfeac9b.url = (options?: RouteQueryOptions) => {
@@ -105,7 +105,7 @@ createe06a3d1c0ed0d9994fc9eea50bfeac9b.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 createe06a3d1c0ed0d9994fc9eea50bfeac9b.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ createe06a3d1c0ed0d9994fc9eea50bfeac9b.get = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 createe06a3d1c0ed0d9994fc9eea50bfeac9b.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ createe06a3d1c0ed0d9994fc9eea50bfeac9b.head = (options?: RouteQueryOptions): Rou
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 const createe06a3d1c0ed0d9994fc9eea50bfeac9bForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -135,7 +135,7 @@ const createe06a3d1c0ed0d9994fc9eea50bfeac9bForm = (options?: RouteQueryOptions)
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 createe06a3d1c0ed0d9994fc9eea50bfeac9bForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -145,7 +145,7 @@ createe06a3d1c0ed0d9994fc9eea50bfeac9bForm.get = (options?: RouteQueryOptions): 
 
 /**
 * @see \App\Http\Controllers\PersonaController::create
-* @see app/Http/Controllers/PersonaController.php:9
+* @see app/Http/Controllers/PersonaController.php:10
 * @route '/personas/crear'
 */
 createe06a3d1c0ed0d9994fc9eea50bfeac9bForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -172,7 +172,7 @@ export const create = {
 
 /**
 * @see \App\Http\Controllers\PersonaController::store
-* @see app/Http/Controllers/PersonaController.php:14
+* @see app/Http/Controllers/PersonaController.php:15
 * @route '/personas'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -187,7 +187,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\PersonaController::store
-* @see app/Http/Controllers/PersonaController.php:14
+* @see app/Http/Controllers/PersonaController.php:15
 * @route '/personas'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -196,7 +196,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PersonaController::store
-* @see app/Http/Controllers/PersonaController.php:14
+* @see app/Http/Controllers/PersonaController.php:15
 * @route '/personas'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -206,7 +206,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\PersonaController::store
-* @see app/Http/Controllers/PersonaController.php:14
+* @see app/Http/Controllers/PersonaController.php:15
 * @route '/personas'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -216,7 +216,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\PersonaController::store
-* @see app/Http/Controllers/PersonaController.php:14
+* @see app/Http/Controllers/PersonaController.php:15
 * @route '/personas'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -25,22 +25,22 @@
                             <dl class="row g-0 border rounded overflow-hidden mb-4">
                                 <div class="col-12 d-flex flex-column flex-sm-row border-bottom">
                                     <dt class="col-sm-4 bg-light px-3 py-3 mb-0 fw-semibold">Nombre</dt>
-                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $datos['nombre'] }}</dd>
+                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $persona->nombre }}</dd>
                                 </div>
 
                                 <div class="col-12 d-flex flex-column flex-sm-row border-bottom">
                                     <dt class="col-sm-4 bg-light px-3 py-3 mb-0 fw-semibold">Apellidos</dt>
-                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $datos['apellidos'] }}</dd>
+                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $persona->apellidos }}</dd>
                                 </div>
 
                                 <div class="col-12 d-flex flex-column flex-sm-row border-bottom">
                                     <dt class="col-sm-4 bg-light px-3 py-3 mb-0 fw-semibold">Correo electrónico</dt>
-                                    <dd class="col-sm-8 px-3 py-3 mb-0 text-break">{{ $datos['email'] }}</dd>
+                                    <dd class="col-sm-8 px-3 py-3 mb-0 text-break">{{ $persona->email }}</dd>
                                 </div>
 
                                 <div class="col-12 d-flex flex-column flex-sm-row">
                                     <dt class="col-sm-4 bg-light px-3 py-3 mb-0 fw-semibold">Teléfono</dt>
-                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $datos['telefono'] ?? 'No indicado' }}</dd>
+                                    <dd class="col-sm-8 px-3 py-3 mb-0">{{ $persona->telefono ?? 'No indicado' }}</dd>
                                 </div>
                             </dl>
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Persona;
 use Illuminate\Http\Request;
 
 class PersonaController extends Controller
@@ -20,6 +21,8 @@ class PersonaController extends Controller
             'telefono' => ['nullable', 'string', 'max:30'],
         ]);
 
-        return view('personas.confirmacion', compact('datos'));
+        $persona = Persona::create($datos);
+
+        return view('personas.confirmacion', compact('persona'));
     }
 }

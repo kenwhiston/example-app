@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Persona;
+
 test('muestra el formulario para registrar una persona', function () {
     $response = $this->get(route('personas.crear'));
 
@@ -28,6 +30,15 @@ test('muestra los datos enviados en la pantalla de confirmación', function () {
         ->assertSee('García')
         ->assertSee('ana@example.com')
         ->assertSee('600123123');
+
+    $this->assertDatabaseHas('personas', [
+        'nombre' => 'Ana',
+        'apellidos' => 'García',
+        'email' => 'ana@example.com',
+        'telefono' => '600123123',
+    ]);
+
+    expect(Persona::count())->toBe(1);
 });
 
 test('valida los datos obligatorios de la persona', function () {
