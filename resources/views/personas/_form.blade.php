@@ -4,6 +4,16 @@
         @method($method)
     @endif
 
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="row g-3">
         <div class="col-md-6">
             <label for="nombre" class="form-label">Nombre</label>

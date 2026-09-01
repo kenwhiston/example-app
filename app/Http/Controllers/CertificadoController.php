@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCertificadoRequest;
+use App\Http\Requests\UpdateCertificadoRequest;
 use App\Models\Certificado;
 use App\Models\Persona;
-use Illuminate\Http\Request;
 
 class CertificadoController extends Controller
 {
@@ -20,9 +21,9 @@ class CertificadoController extends Controller
         return view('capacitaciones.create', compact('persona'));
     }
 
-    public function store(Request $request, Persona $persona)
+    public function store(StoreCertificadoRequest $request, Persona $persona)
     {
-        $persona->capacitaciones()->create($this->validarCapacitacion($request));
+        $persona->capacitaciones()->create($request->validated());
 
         return redirect()->route('personas.capacitaciones.index', $persona)
             ->with('success', 'La capacitación se agregó correctamente.');
@@ -35,11 +36,11 @@ class CertificadoController extends Controller
         return view('capacitaciones.edit', compact('persona', 'certificado'));
     }
 
-    public function update(Request $request, Persona $persona, Certificado $certificado)
+    public function update(UpdateCertificadoRequest $request, Persona $persona, Certificado $certificado)
     {
         abort_unless($certificado->persona_id === $persona->id, 404);
 
-        $certificado->update($this->validarCapacitacion($request));
+        $certificado->update($request->validated());
 
         return redirect()->route('personas.capacitaciones.index', $persona)
             ->with('success', 'La capacitación se actualizó correctamente.');
@@ -53,14 +54,5 @@ class CertificadoController extends Controller
 
         return redirect()->route('personas.capacitaciones.index', $persona)
             ->with('success', 'La capacitación se eliminó correctamente.');
-    }
-
-    private function validarCapacitacion(Request $request): array
-    {
-        return $request->validate([
-            'nombre' => ['required', 'string', 'max:150'],
-            'fecha' => ['required', 'date'],
-            'duracion' => ['required', 'string', 'max:100'],
-        ]);
     }
 }

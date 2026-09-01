@@ -12,6 +12,13 @@ function crearPersonaParaCertificado(): Persona
     ]);
 }
 
+test('la validación de la capacitación usa form request', function () {
+    expect(class_exists(App\Http\Requests\StoreCertificadoRequest::class))
+        ->toBeTrue()
+        ->and(class_exists(App\Http\Requests\UpdateCertificadoRequest::class))
+        ->toBeTrue();
+});
+
 test('muestra las capacitaciones de una persona', function () {
     $persona = crearPersonaParaCertificado();
     $certificado = $persona->capacitaciones()->create([

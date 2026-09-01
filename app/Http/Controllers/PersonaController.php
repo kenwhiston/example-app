@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePersonaRequest;
+use App\Http\Requests\UpdatePersonaRequest;
 use App\Models\Persona;
 use Illuminate\Http\Request;
 
@@ -31,11 +33,9 @@ class PersonaController extends Controller
         return view('personas.create');
     }
 
-    public function store(Request $request)
+    public function store(StorePersonaRequest $request)
     {
-        $datos = $this->validarPersona($request);
-
-        Persona::create($datos);
+        Persona::create($request->validated());
 
         return redirect()->route('personas.index')->with('success', 'La persona se agregó correctamente.');
     }
@@ -45,9 +45,9 @@ class PersonaController extends Controller
         return view('personas.edit', compact('persona'));
     }
 
-    public function update(Request $request, Persona $persona)
+    public function update(UpdatePersonaRequest $request, Persona $persona)
     {
-        $persona->update($this->validarPersona($request));
+        $persona->update($request->validated());
 
         return redirect()->route('personas.index')->with('success', 'Los datos se actualizaron correctamente.');
     }
@@ -57,15 +57,5 @@ class PersonaController extends Controller
         $persona->delete();
 
         return redirect()->route('personas.index')->with('success', 'La persona se eliminó correctamente.');
-    }
-
-    private function validarPersona(Request $request): array
-    {
-        return $request->validate([
-            'nombre' => ['required', 'string', 'max:100'],
-            'apellidos' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email', 'max:255'],
-            'telefono' => ['nullable', 'string', 'max:30'],
-        ]);
     }
 }

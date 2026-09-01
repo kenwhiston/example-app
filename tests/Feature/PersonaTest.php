@@ -106,6 +106,13 @@ test('elimina una persona', function () {
     $this->assertDatabaseMissing('personas', ['id' => $persona->id]);
 });
 
+test('la validación de la persona usa form request', function () {
+    expect(class_exists(App\Http\Requests\StorePersonaRequest::class))
+        ->toBeTrue()
+        ->and(class_exists(App\Http\Requests\UpdatePersonaRequest::class))
+        ->toBeTrue();
+});
+
 test('valida los datos obligatorios de la persona', function () {
     $response = $this->from(route('personas.crear'))
         ->post(route('personas.guardar'), []);
