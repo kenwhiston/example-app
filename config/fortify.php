@@ -73,7 +73,13 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/personas',
+
+    'redirects' => [
+        'login' => '/personas',
+        'logout' => '/login',
+        'register' => '/personas',
+    ],
 
     /*
     |--------------------------------------------------------------------------

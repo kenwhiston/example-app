@@ -14,7 +14,13 @@
                     <h1 class="h2 mb-1">Personas</h1>
                     <p class="text-secondary mb-0">Administra los registros de personas.</p>
                 </div>
-                <a href="{{ route('personas.crear') }}" class="btn btn-primary">Agregar persona</a>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('personas.crear') }}" class="btn btn-primary">Agregar persona</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-secondary">Cerrar sesión</button>
+                    </form>
+                </div>
             </div>
 
             @if (session('success'))

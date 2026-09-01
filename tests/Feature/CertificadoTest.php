@@ -20,6 +20,7 @@ test('la validación de la capacitación usa form request', function () {
 });
 
 test('muestra las capacitaciones de una persona', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = crearPersonaParaCertificado();
     $certificado = $persona->capacitaciones()->create([
         'nombre' => 'Laravel avanzado',
@@ -27,7 +28,7 @@ test('muestra las capacitaciones de una persona', function () {
         'duracion' => '40 horas',
     ]);
 
-    $response = $this->get(route('personas.capacitaciones.index', $persona));
+    $response = $this->actingAs($user)->get(route('personas.capacitaciones.index', $persona));
 
     $response->assertOk()
         ->assertViewIs('capacitaciones.index')
@@ -37,9 +38,10 @@ test('muestra las capacitaciones de una persona', function () {
 });
 
 test('registra una capacitación asociada a una persona', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = crearPersonaParaCertificado();
 
-    $response = $this->post(route('personas.capacitaciones.guardar', $persona), [
+    $response = $this->actingAs($user)->post(route('personas.capacitaciones.guardar', $persona), [
         'nombre' => 'PHP moderno',
         'fecha' => '2026-08-21',
         'duracion' => '24 horas',
@@ -53,6 +55,7 @@ test('registra una capacitación asociada a una persona', function () {
 });
 
 test('edita y elimina una capacitación de la persona correcta', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = crearPersonaParaCertificado();
     $certificado = $persona->capacitaciones()->create([
         'nombre' => 'HTML',
@@ -60,11 +63,11 @@ test('edita y elimina una capacitación de la persona correcta', function () {
         'duracion' => '8 horas',
     ]);
 
-    $this->get(route('personas.capacitaciones.editar', [$persona, $certificado]))
+    $this->actingAs($user)->get(route('personas.capacitaciones.editar', [$persona, $certificado]))
         ->assertOk()
         ->assertViewIs('capacitaciones.edit');
 
-    $this->put(route('personas.capacitaciones.actualizar', [$persona, $certificado]), [
+    $this->actingAs($user)->put(route('personas.capacitaciones.actualizar', [$persona, $certificado]), [
         'nombre' => 'HTML y CSS',
         'fecha' => '2026-08-22',
         'duracion' => '16 horas',
@@ -75,13 +78,14 @@ test('edita y elimina una capacitación de la persona correcta', function () {
         'nombre' => 'HTML y CSS',
     ]);
 
-    $this->delete(route('personas.capacitaciones.eliminar', [$persona, $certificado]))
+    $this->actingAs($user)->delete(route('personas.capacitaciones.eliminar', [$persona, $certificado]))
         ->assertRedirect(route('personas.capacitaciones.index', $persona));
 
     $this->assertDatabaseMissing('certificados', ['id' => $certificado->id]);
 });
 
 test('no permite manipular una capacitación de otra persona', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = crearPersonaParaCertificado();
     $otraPersona = Persona::create([
         'nombre' => 'Luis',
@@ -94,6 +98,6 @@ test('no permite manipular una capacitación de otra persona', function () {
         'duracion' => '8 horas',
     ]);
 
-    $this->get(route('personas.capacitaciones.editar', [$otraPersona, $certificado]))
+    $this->actingAs($user)->get(route('personas.capacitaciones.editar', [$otraPersona, $certificado]))
         ->assertNotFound();
 });

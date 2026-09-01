@@ -2,6 +2,11 @@
 
 use App\Models\User;
 
+test('guests are redirected from the home page to the login page', function () {
+    $response = $this->get(route('home'));
+    $response->assertRedirect(route('login'));
+});
+
 test('guests are redirected to the login page', function () {
     $response = $this->get(route('dashboard'));
     $response->assertRedirect(route('login'));

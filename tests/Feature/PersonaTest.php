@@ -3,6 +3,7 @@
 use App\Models\Persona;
 
 test('muestra el listado de personas como pantalla principal', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = Persona::create([
         'nombre' => 'Ana',
         'apellidos' => 'García',
@@ -10,7 +11,7 @@ test('muestra el listado de personas como pantalla principal', function () {
         'telefono' => '600123123',
     ]);
 
-    $response = $this->get(route('personas.index'));
+    $response = $this->actingAs($user)->get(route('personas.index'));
 
     $response->assertOk()
         ->assertViewIs('personas.index')
@@ -20,6 +21,7 @@ test('muestra el listado de personas como pantalla principal', function () {
 });
 
 test('filtra personas por texto de búsqueda', function () {
+    $user = \App\Models\User::factory()->create();
     Persona::create([
         'nombre' => 'Ana',
         'apellidos' => 'García',
@@ -31,22 +33,34 @@ test('filtra personas por texto de búsqueda', function () {
         'email' => 'luis@example.com',
     ]);
 
-    $response = $this->get(route('personas.index', ['buscar' => 'Luis']));
+    $response = $this->actingAs($user)->get(route('personas.index', ['buscar' => 'Luis']));
 
     $response->assertOk()
         ->assertSee('Luis')
         ->assertDontSee('ana@example.com');
 });
 
+test('redirige a los invitados fuera de las rutas protegidas', function () {
+    $this->get(route('personas.index'))
+        ->assertRedirect(route('login'));
+
+    $this->get(route('personas.crear'))
+        ->assertRedirect(route('login'));
+});
+
 test('muestra el formulario para agregar una persona', function () {
-    $response = $this->get(route('personas.crear'));
+    $user = \App\Models\User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('personas.crear'));
 
     $response->assertOk()
         ->assertViewIs('personas.create');
 });
 
 test('agrega una persona y vuelve al listado', function () {
-    $response = $this->post(route('personas.guardar'), [
+    $user = \App\Models\User::factory()->create();
+
+    $response = $this->actingAs($user)->post(route('personas.guardar'), [
         'nombre' => 'Ana',
         'apellidos' => 'García',
         'email' => 'ana@example.com',
@@ -65,18 +79,19 @@ test('agrega una persona y vuelve al listado', function () {
 });
 
 test('edita y actualiza una persona', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = Persona::create([
         'nombre' => 'Ana',
         'apellidos' => 'García',
         'email' => 'ana@example.com',
     ]);
 
-    $this->get(route('personas.editar', $persona))
+    $this->actingAs($user)->get(route('personas.editar', $persona))
         ->assertOk()
         ->assertViewIs('personas.edit')
         ->assertSee('Ana');
 
-    $response = $this->put(route('personas.actualizar', $persona), [
+    $response = $this->actingAs($user)->put(route('personas.actualizar', $persona), [
         'nombre' => 'María',
         'apellidos' => 'López',
         'email' => 'maria@example.com',
@@ -94,13 +109,14 @@ test('edita y actualiza una persona', function () {
 });
 
 test('elimina una persona', function () {
+    $user = \App\Models\User::factory()->create();
     $persona = Persona::create([
         'nombre' => 'Ana',
         'apellidos' => 'García',
         'email' => 'ana@example.com',
     ]);
 
-    $response = $this->delete(route('personas.eliminar', $persona));
+    $response = $this->actingAs($user)->delete(route('personas.eliminar', $persona));
 
     $response->assertRedirect(route('personas.index'));
     $this->assertDatabaseMissing('personas', ['id' => $persona->id]);
@@ -114,7 +130,10 @@ test('la validación de la persona usa form request', function () {
 });
 
 test('valida los datos obligatorios de la persona', function () {
-    $response = $this->from(route('personas.crear'))
+    $user = \App\Models\User::factory()->create();
+
+    $response = $this->actingAs($user)
+        ->from(route('personas.crear'))
         ->post(route('personas.guardar'), []);
 
     $response->assertRedirect(route('personas.crear'))
